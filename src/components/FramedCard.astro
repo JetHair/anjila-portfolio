@@ -1,0 +1,14 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<div class:list={['framed-card-wrap', className]}>
+  <div class="framed-card-offset" aria-hidden="true"></div>
+  <div class="framed-card-body">
+    <slot />
+  </div>
+</div>

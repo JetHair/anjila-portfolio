@@ -1,0 +1,291 @@
+---
+import { getAllProjects } from '@data/portfolio';
+import SectionHeader from '@components/SectionHeader.astro';
+import ArrowButton from '@components/ArrowButton.astro';
+
+const projects = await getAllProjects();
+const featuredSlugs = [
+  'bebo-interior',
+  'well-click-photostudio',
+  'imadol-residence',
+  'mahat-residence',
+  'house-and-its-courtyard',
+];
+
+const slides = featuredSlugs
+  .map((slug) => projects.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  .map((p) => {
+    const firstText = p.contentSections.find((s) => s.text && s.text.trim().length > 15)?.text;
+    return {
+      eyebrow: `${p.year} · ${p.description}`,
+      title: p.title.toUpperCase(),
+      excerpt: firstText ?? p.description,
+      image: p.coverImageUrl,
+      href: `/projects/${p.slug}`,
+    };
+  });
+---
+
+<section class="highlights-section" id="highlights">
+  <div class="padding-global">
+    <div class="container-large rail-shell highlights-head">
+      <SectionHeader
+        eyebrow="selected works from the portfolio"
+        title="FEATURED PROJECTS"
+      />
+    </div>
+  </div>
+
+  <div class="highlights-carousel" data-slider="highlights">
+    <div class="highlights-track">
+      {slides.map((slide, idx) => (
+        <article
+          class:list={['highlight-slide', idx === 0 && 'is-active']}
+          data-slide-index={idx}
+          aria-hidden={idx !== 0 ? 'true' : 'false'}
+        >
+          <img
+            src={slide.image}
+            alt={slide.title}
+            class="highlight-slide__bg"
+            loading={idx === 0 ? 'eager' : 'lazy'}
+          />
+          <div class="highlight-slide__overlay" aria-hidden="true"></div>
+
+          <div class="highlight-slide__inner padding-global">
+            <div class="container-large">
+              <div class="highlight-slide__copy">
+                <span class="eyebrow eyebrow--light">{slide.eyebrow}</span>
+                <h3 class="heading-lg highlight-slide__title">{slide.title}</h3>
+                <p class="highlight-slide__excerpt">{slide.excerpt}</p>
+                <div class="highlight-slide__cta">
+                  <ArrowButton href={slide.href} label="view project" variant="light" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="highlights-controls padding-global">
+      <div class="container-large highlights-controls__row">
+        <div class="highlights-dots" role="tablist" aria-label="Featured projects">
+          {slides.map((slide, idx) => (
+            <button
+              type="button"
+              class:list={['highlights-dot', idx === 0 && 'is-active']}
+              data-slide-dot={idx}
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              aria-label={`Slide ${idx + 1}: ${slide.title}`}
+            ></button>
+          ))}
+        </div>
+
+        <div class="highlights-arrows">
+          <button
+            type="button"
+            class="slider-circle-btn"
+            data-slide-prev
+            aria-label="Previous project"
+          >
+            <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+              <path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="slider-circle-btn"
+            data-slide-next
+            aria-label="Next project"
+          >
+            <svg viewBox="0 0 24 24" fill="none" width="18" height="18">
+              <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .highlights-head {
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .highlights-carousel {
+    position: relative;
+    width: 100%;
+    min-height: clamp(30rem, 62vh, 39rem);
+    background-color: #2b231e;
+    overflow: hidden;
+  }
+
+  .highlights-track {
+    position: relative;
+    width: 100%;
+    min-height: clamp(30rem, 62vh, 39rem);
+  }
+
+  .highlight-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.65s var(--ease-smooth);
+    display: flex;
+    align-items: center;
+  }
+
+  .highlight-slide.is-active {
+    position: relative;
+    opacity: 1;
+    pointer-events: auto;
+    min-height: clamp(30rem, 62vh, 39rem);
+  }
+
+  .highlight-slide__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .highlight-slide__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(36, 26, 20, 0.86) 0%,
+      rgba(36, 26, 20, 0.66) 52%,
+      rgba(36, 26, 20, 0.25) 100%
+    );
+  }
+
+  .highlight-slide__inner {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-top: 4rem;
+    padding-bottom: 5.5rem;
+  }
+
+  .highlight-slide__copy {
+    max-width: 40rem;
+    color: var(--bg-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .highlight-slide__title {
+    color: var(--white);
+  }
+
+  .highlight-slide__excerpt {
+    margin: 0;
+    font-size: 1.03rem;
+    line-height: 1.7;
+    color: rgba(252, 249, 247, 0.92);
+  }
+
+  .highlight-slide__cta {
+    margin-top: 0.65rem;
+  }
+
+  .highlights-controls {
+    position: absolute;
+    inset: auto 0 1.65rem 0;
+    z-index: 5;
+  }
+
+  .highlights-controls__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .highlights-dots {
+    display: flex;
+    gap: 0.65rem;
+  }
+
+  .highlights-dot {
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--white);
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    transition: width 0.3s var(--ease-smooth), background-color 0.3s ease;
+  }
+
+  .highlights-dot.is-active {
+    width: 2rem;
+    background-color: var(--white);
+  }
+
+  .highlights-arrows {
+    display: flex;
+    gap: 0.65rem;
+  }
+
+  .slider-circle-btn {
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.75);
+    background: rgba(36, 26, 20, 0.35);
+    color: var(--white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
+  }
+
+  .slider-circle-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+  }
+</style>
+
+<script>
+  const root = document.querySelector('[data-slider="highlights"]');
+  if (root) {
+    const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide-index]'));
+    const dots = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-slide-dot]'));
+    const prevBtn = root.querySelector<HTMLButtonElement>('[data-slide-prev]');
+    const nextBtn = root.querySelector<HTMLButtonElement>('[data-slide-next]');
+    let current = 0;
+
+    function goTo(index: number) {
+      current = (index + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const active = i === current;
+        s.classList.toggle('is-active', active);
+        s.setAttribute('aria-hidden', String(!active));
+      });
+      dots.forEach((d, i) => {
+        const active = i === current;
+        d.classList.toggle('is-active', active);
+        d.setAttribute('aria-selected', String(active));
+      });
+    }
+
+    dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+    prevBtn?.addEventListener('click', () => goTo(current - 1));
+    nextBtn?.addEventListener('click', () => goTo(current + 1));
+
+    let timer = window.setInterval(() => goTo(current + 1), 7000);
+    root.addEventListener('mouseenter', () => clearInterval(timer));
+    root.addEventListener('mouseleave', () => {
+      timer = window.setInterval(() => goTo(current + 1), 7000);
+    });
+  }
+</script>

@@ -1,0 +1,35 @@
+---
+interface Props {
+  eyebrow: string;
+  subEyebrow?: string;
+  title: string;
+  as?: 'h1' | 'h2';
+  circleLow?: boolean;
+  hideCircle?: boolean;
+}
+
+const {
+  eyebrow,
+  subEyebrow,
+  title,
+  as = 'h2',
+  circleLow = false,
+  hideCircle = false,
+} = Astro.props;
+---
+
+<div class="section-header reveal">
+  <span class="eyebrow">{eyebrow}</span>
+  {subEyebrow && <span class="eyebrow">{subEyebrow}</span>}
+  {as === 'h1' ? (
+    <h1 class="heading-xl">{title}</h1>
+  ) : (
+    <h2 class="heading-xl">{title}</h2>
+  )}
+  {!hideCircle && (
+    <span
+      class:list={['section-circle', circleLow && 'section-circle--low']}
+      aria-hidden="true"
+    ></span>
+  )}
+</div>

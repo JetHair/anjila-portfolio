@@ -1,0 +1,27 @@
+{
+  "title": "Mahat Residence",
+  "description": "Daang",
+  "year": 2025,
+  "tags": [],
+  "coverImage": "/images/portfolio/mahat-residence/project-ZeURCZjurzejK008Ira5-cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Elevation",
+      "text": "The residence is designed to present neo classical elevation along with modern elements . As per the client's request the circular window is used to bring contrast in the design",
+      "layout": "text-right",
+      "image": "/images/portfolio/mahat-residence/project-ZeURCZjurzejK008Ira5-sec0.jpg"
+    },
+    {
+      "heading": "Plan",
+      "text": "The floor plan designed with specific need to add neoclassical feature , with circular staircase and consideration of Vaastu as per client's description.",
+      "layout": "text-left",
+      "image": "/images/portfolio/mahat-residence/project-ZeURCZjurzejK008Ira5-sec1.jpg"
+    },
+    {
+      "heading": "",
+      "text": "",
+      "layout": "full-width",
+      "image": "/images/portfolio/mahat-residence/project-ZeURCZjurzejK008Ira5-sec2.jpg"
+    }
+  ]
+}

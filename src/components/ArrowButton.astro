@@ -1,0 +1,63 @@
+---
+interface Props {
+  href?: string;
+  label: string;
+  variant?: 'default' | 'light';
+  type?: 'link' | 'button' | 'submit';
+  class?: string;
+}
+
+const {
+  href = '#',
+  label,
+  variant = 'default',
+  type = 'link',
+  class: className = '',
+} = Astro.props;
+
+const classes = [
+  'arrow-btn',
+  variant === 'light' ? 'arrow-btn--light' : '',
+  className,
+]
+  .filter(Boolean)
+  .join(' ');
+---
+
+{type === 'link' ? (
+  <a href={href} class={classes}>
+    <span class="arrow-btn__line" aria-hidden="true"></span>
+    <span class="arrow-btn__wrap">
+      <span class="arrow-btn__label">{label}</span>
+      <span class="arrow-btn__circle" aria-hidden="true">
+        <svg class="arrow-btn__icon" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4 12h15m0 0-5-5m5 5-5 5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+    </span>
+  </a>
+) : (
+  <button type={type} class={classes}>
+    <span class="arrow-btn__line" aria-hidden="true"></span>
+    <span class="arrow-btn__wrap">
+      <span class="arrow-btn__label">{label}</span>
+      <span class="arrow-btn__circle" aria-hidden="true">
+        <svg class="arrow-btn__icon" viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4 12h15m0 0-5-5m5 5-5 5"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </span>
+    </span>
+  </button>
+)}

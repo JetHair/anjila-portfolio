@@ -1,0 +1,21 @@
+{
+  "title": "Tsuki",
+  "description": "Kamalpokhari, Lalitpur",
+  "year": 2025,
+  "tags": [],
+  "coverImage": "/images/portfolio/tsuki/project-mBf1OJmpNr7JPjvyYWJM-cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Post-Construction",
+      "text": "",
+      "layout": "text-right",
+      "image": "/images/portfolio/tsuki/project-mBf1OJmpNr7JPjvyYWJM-sec0.jpg"
+    },
+    {
+      "heading": "During-construction",
+      "text": "",
+      "layout": "text-right",
+      "image": "/images/portfolio/tsuki/project-mBf1OJmpNr7JPjvyYWJM-sec1.jpg"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect } from '@data/site';
+import {
+  getAllProjects,
+  getOtherProjects,
+  type Project,
+} from '@data/portfolio';
+import SectionHeader from '@components/SectionHeader.astro';
+import FramedCard from '@components/FramedCard.astro';
+import ArrowButton from '@components/ArrowButton.astro';
+
+export async function getStaticPaths() {
+  const projects = await getAllProjects();
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const others = await getOtherProjects(project.slug, 3);
+---
+
+<BaseLayout
+  title={`${project.title} — ${architect.fullName}`}
+  description={`${project.title} (${project.year}) — ${project.description}`}
+>
+  <section class="page-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/projects">Projects</a>
+          <span>/</span>
+          <span>{project.title}</span>
+        </nav>
+
+        <span class="eyebrow">
+          {project.year}
+          {project.tags.length > 0 && ` • ${project.tags.join(', ')}`}
+        </span>
+        <h1 class="heading-xl" style="margin-top: 0.4rem;">{project.title}</h1>
+        {project.description && (
+          <p class="body-lg" style="max-width: 46rem; margin: 0.85rem 0 0;">
+            {project.description}
+          </p>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <div class="rail-canvas">
+    <section class="case-hero-media padding-global">
+      <div class="container-large">
+        <div class="case-cover">
+          <img src={project.coverImageUrl} alt={project.title} />
+        </div>
+      </div>
+    </section>
+
+    {project.contentSections.length > 0 && (
+      <section class="section-pad">
+        <div class="padding-global">
+          <div class="container-large rail-shell">
+            <div class="case-chapters">
+              {project.contentSections.map((section, idx) => {
+                const layout = section.layout ?? 'full-width';
+                const hasImage = Boolean(section.imageUrl);
+                const hasText = Boolean(section.heading || section.text);
+                const num = String(idx + 1).padStart(2, '0');
+
+                return (
+                  <div class="reveal">
+                    <FramedCard>
+                      {hasImage && hasText && layout !== 'full-width' ? (
+                        <div class:list={['split-section', layout === 'text-right' && 'split-section--reverse']}>
+                          <div class="split-section__copy">
+                            <span class="section-num">{num}.</span>
+                            {section.heading && <h2 class="heading-md">{section.heading}</h2>}
+                            {section.text && <p class="body-lg">{section.text}</p>}
+                          </div>
+                          <div class="split-section__media">
+                            <img src={section.imageUrl} alt={section.heading ?? project.title} loading="lazy" />
+                          </div>
+                        </div>
+                      ) : (
+                        <div class="full-section">
+                          {hasText && (
+                            <div class="full-section__head">
+                              <span class="section-num">{num}.</span>
+                              <div>
+                                {section.heading && <h2 class="heading-md">{section.heading}</h2>}
+                                {section.text && <p class="body-lg">{section.text}</p>}
+                              </div>
+                            </div>
+                          )}
+                          {hasImage && (
+                            <div class="full-section__media">
+                              <img src={section.imageUrl} alt={section.heading ?? project.title} loading="lazy" />
+                            </div>
+                          )}
+                        </div>
+                      )}
+                    </FramedCard>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="section-pad">
+      <div class="padding-global">
+        <div class="container-large rail-shell">
+          <SectionHeader eyebrow="explore more works" title="OTHER PROJECTS" />
+          <div class="related-grid reveal">
+            {others.map((item) => (
+              <a href={`/projects/${item.slug}`} class="related-card">
+                <div class="related-card__media">
+                  <img src={item.coverImageUrl} alt={item.title} loading="lazy" />
+                </div>
+                <div class="related-card__body">
+                  <span>{item.year} · {item.description}</span>
+                  <h3>{item.title}</h3>
+                </div>
+              </a>
+            ))}
+          </div>
+          <div style="margin-top: 2.25rem;">
+            <ArrowButton href="/projects" label="all projects" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .case-hero-media {
+    padding-top: 2.5rem;
+  }
+
+  .case-cover {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid var(--accent);
+    max-height: 44rem;
+    width: 100%;
+    background-color: var(--bg-surface);
+  }
+
+  .case-cover img {
+    width: 100%;
+    max-height: 44rem;
+    object-fit: cover;
+  }
+
+  .case-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .section-num {
+    display: inline-block;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.45rem;
+  }
+
+  .split-section {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: clamp(1.5rem, 3.5vw, 3rem);
+    align-items: center;
+  }
+
+  .split-section--reverse .split-section__copy {
+    order: 2;
+  }
+
+  .split-section__copy p,
+  .full-section__head p {
+    margin: 0.75rem 0 0;
+  }
+
+  .split-section__media,
+  .full-section__media {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--accent-line);
+    background-color: var(--bg-canvas);
+  }
+
+  .split-section__media img,
+  .full-section__media img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .full-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .full-section__head {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .related-card {
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: var(--bg-surface);
+    transition: transform 0.3s var(--ease-smooth);
+  }
+
+  .related-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .related-card__media {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+  }
+
+  .related-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .related-card__body {
+    padding: 1.1rem 1.25rem 1.25rem;
+  }
+
+  .related-card__body span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  .related-card__body h3 {
+    margin-top: 0.3rem;
+    font-size: 1.08rem;
+  }
+
+  @media (max-width: 900px) {
+    .split-section {
+      grid-template-columns: 1fr;
+    }
+
+    .split-section--reverse .split-section__copy {
+      order: 0;
+    }
+
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .full-section__head {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+</style>

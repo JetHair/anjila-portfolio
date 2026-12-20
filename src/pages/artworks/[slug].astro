@@ -1,0 +1,98 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect } from '@data/site';
+import { getAllArtworks, type Artwork } from '@data/portfolio';
+import FramedCard from '@components/FramedCard.astro';
+import ArrowButton from '@components/ArrowButton.astro';
+
+export async function getStaticPaths() {
+  const artworks = await getAllArtworks();
+  return artworks.map((artwork) => ({
+    params: { slug: artwork.slug },
+    props: { artwork },
+  }));
+}
+
+interface Props {
+  artwork: Artwork;
+}
+
+const { artwork } = Astro.props;
+---
+
+<BaseLayout
+  title={`${artwork.title} — ${architect.fullName}`}
+  description={artwork.description}
+>
+  <section class="page-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/artworks">Artworks</a>
+          <span>/</span>
+          <span>{artwork.title}</span>
+        </nav>
+
+        <span class="eyebrow">
+          {artwork.year}
+          {artwork.tags.length > 0 && ` • ${artwork.tags.join(' / ')}`}
+        </span>
+        <h1 class="heading-xl" style="margin-top: 0.4rem;">{artwork.title}</h1>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail-canvas">
+    <section class="section-pad">
+      <div class="padding-global">
+        <div class="container-large rail-shell">
+          <FramedCard>
+            <div class="artwork-detail">
+              <div class="artwork-detail__media">
+                <img src={artwork.imageUrl} alt={artwork.title} />
+              </div>
+              <div class="artwork-detail__copy">
+                <h2 class="heading-md">{artwork.title}</h2>
+                <span class="eyebrow" style="margin-top: 0.25rem;">{artwork.year}</span>
+                <p class="body-lg" style="margin-top: 1.25rem;">{artwork.description}</p>
+                <div style="margin-top: 2rem;">
+                  <ArrowButton href="/artworks" label="back to artworks" />
+                </div>
+              </div>
+            </div>
+          </FramedCard>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .artwork-detail {
+    display: grid;
+    grid-template-columns: 1.15fr 0.95fr;
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: center;
+  }
+
+  .artwork-detail__media {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--accent-line);
+    background-color: var(--bg-canvas);
+  }
+
+  .artwork-detail__media img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  @media (max-width: 900px) {
+    .artwork-detail {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

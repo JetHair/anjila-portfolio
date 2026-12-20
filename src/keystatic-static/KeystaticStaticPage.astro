@@ -1,0 +1,24 @@
+---
+import { KeystaticApp } from './KeystaticApp';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return [
+    { params: { params: undefined } },
+    { params: { params: 'cloud/oauth/callback' } },
+  ];
+}
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio CMS — Anjila Khadka</title>
+  </head>
+  <body>
+    <KeystaticApp client:only="react" />
+  </body>
+</html>

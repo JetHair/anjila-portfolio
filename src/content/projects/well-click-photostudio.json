@@ -1,0 +1,20 @@
+{
+  "title": "Well Click Photostudio",
+  "description": "New Baneshower , KTM",
+  "year": 2026,
+  "tags": [],
+  "coverImage": "/images/portfolio/well-click-photostudio/project-vH3e98xNwGCF9Jh4WPzI-cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Design",
+      "text": "Designed within a 1,765 sq. ft. space, Well Click Studio functions as a multifunctional space that integrates both office and studio area. In addition to accommodating daily operations, the studio is designed with flexible photography corners featuring a variety of backgrounds, allowing the space to adapt to different photoshoot requirements.",
+      "layout": "full-width"
+    },
+    {
+      "heading": "Floor Plan",
+      "text": "The floor plan is organized around two primary functional zones: the office area and the studio area, supported by a series of ancillary spaces that enhance their functionality and efficiency.",
+      "layout": "text-right",
+      "image": "/images/portfolio/well-click-photostudio/project-vH3e98xNwGCF9Jh4WPzI-sec1.jpg"
+    }
+  ]
+}

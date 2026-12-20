@@ -1,0 +1,27 @@
+{
+  "title": "Residence Interior",
+  "description": "Kumaltar",
+  "year": 2025,
+  "tags": [],
+  "coverImage": "/images/portfolio/residence-interior/project-3SpEZcA2RbmFlVoJHAdb-cover.jpg",
+  "contentSections": [
+    {
+      "heading": "",
+      "text": "Sitting room with bedroom",
+      "layout": "text-right",
+      "image": "/images/portfolio/residence-interior/project-3SpEZcA2RbmFlVoJHAdb-sec0.jpg"
+    },
+    {
+      "heading": "",
+      "text": "Living Room",
+      "layout": "text-right",
+      "image": "/images/portfolio/residence-interior/project-3SpEZcA2RbmFlVoJHAdb-sec1.jpg"
+    },
+    {
+      "heading": "",
+      "text": "Kitchen",
+      "layout": "text-right",
+      "image": "/images/portfolio/residence-interior/project-3SpEZcA2RbmFlVoJHAdb-sec2.jpg"
+    }
+  ]
+}

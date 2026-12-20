@@ -1,0 +1,18 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import StorySection from '@components/StorySection.astro';
+import HighlightsSlider from '@components/HighlightsSlider.astro';
+import ProjectsShowcase from '@components/ProjectsShowcase.astro';
+import ArtworksSection from '@components/ArtworksSection.astro';
+---
+
+<BaseLayout>
+  <Hero />
+  <div class="rail-canvas">
+    <StorySection />
+    <HighlightsSlider />
+    <ProjectsShowcase />
+    <ArtworksSection />
+  </div>
+</BaseLayout>

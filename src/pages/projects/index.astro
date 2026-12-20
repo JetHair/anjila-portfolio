@@ -1,0 +1,175 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect } from '@data/site';
+import { getAllProjects } from '@data/portfolio';
+import SectionHeader from '@components/SectionHeader.astro';
+
+const projects = await getAllProjects();
+const years = Array.from(new Set(projects.map((p) => p.year))).sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title={`Projects — ${architect.fullName}`}
+  description={`Architectural projects by ${architect.fullName}`}
+>
+  <section class="page-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>Projects</span>
+        </nav>
+        <span class="eyebrow">{architect.heroTitle}</span>
+        <h1 class="heading-xl" style="margin-top: 0.4rem;">PROJECTS</h1>
+        <p class="body-lg" style="max-width: 44rem; margin: 0.9rem 0 0;">
+          {architect.homeFallbackSubtitle}
+        </p>
+
+        <div class="year-jumps">
+          <a href="#all-projects" class="pill-btn pill-btn--solid">All ({projects.length})</a>
+          {years.map((yr) => (
+            <a href={`#year-${yr}`} class="pill-btn">
+              {yr} ({projects.filter((p) => p.year === yr).length})
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail-canvas" id="all-projects">
+    {years.map((yr) => {
+      const yearProjects = projects.filter((p) => p.year === yr);
+      return (
+        <section class="section-pad" id={`year-${yr}`}>
+          <div class="padding-global">
+            <div class="container-large rail-shell">
+              <SectionHeader
+                eyebrow={`${yearProjects.length} ${yearProjects.length === 1 ? 'project' : 'projects'}`}
+                title={String(yr)}
+              />
+
+              <div class="folder-grid reveal">
+                {yearProjects.map((proj) => (
+                  <a href={`/projects/${proj.slug}`} class="folder-card">
+                    <div class="folder-card__tab" aria-hidden="true">
+                      <span>{proj.year}</span>
+                    </div>
+                    <div class="folder-card__body">
+                      <div class="folder-card__thumb">
+                        <img src={proj.coverImageUrl} alt={proj.title} loading="lazy" />
+                      </div>
+                      <h3 class="folder-card__title">{proj.title}</h3>
+                      <span class="folder-card__meta">
+                        {proj.description}
+                        {proj.tags.length > 0 && ` • ${proj.tags.join(' / ')}`}
+                      </span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</BaseLayout>
+
+<style>
+  .year-jumps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+
+  .folder-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.1rem;
+  }
+
+  .folder-card {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s var(--ease-smooth);
+  }
+
+  .folder-card:hover {
+    transform: translateY(-6px);
+  }
+
+  .folder-card__tab {
+    align-self: flex-start;
+    padding: 0.25rem 1.25rem 0.2rem;
+    border: 1.5px solid var(--accent);
+    border-bottom: none;
+    border-radius: 12px 12px 0 0;
+    background-color: var(--bg-surface);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    margin-left: 0.9rem;
+    position: relative;
+    top: 1.5px;
+    z-index: 2;
+  }
+
+  .folder-card__body {
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    background-color: var(--bg-surface);
+    padding: 1rem 1rem 1.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    flex: 1;
+    box-shadow: 6px 6px 0 var(--bg-canvas), 6px 6px 0 1px var(--accent-line);
+  }
+
+  .folder-card__thumb {
+    border-radius: 10px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    background-color: var(--bg-canvas);
+  }
+
+  .folder-card__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s var(--ease-smooth);
+  }
+
+  .folder-card:hover .folder-card__thumb img {
+    transform: scale(1.05);
+  }
+
+  .folder-card__title {
+    font-size: 1.14rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    margin-top: 0.15rem;
+  }
+
+  .folder-card__meta {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 960px) {
+    .folder-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .folder-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

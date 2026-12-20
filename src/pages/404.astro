@@ -1,0 +1,37 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { KeystaticApp } from '../keystatic-static/KeystaticApp';
+---
+
+<div id="keystatic-fallback" style="display: none;">
+  <KeystaticApp client:only="react" />
+</div>
+
+<div id="not-found-page">
+  <BaseLayout title="Page Not Found — Anjila Khadka">
+    <section class="page-hero" style="min-height: 60vh; display: flex; align-items: center;">
+      <div class="padding-global">
+        <div class="container-large">
+          <span class="eyebrow">404</span>
+          <h1 class="heading-xl" style="margin-top: 0.4rem;">PAGE NOT FOUND</h1>
+          <p class="body-lg" style="margin: 1rem 0 2rem;">
+            The page you are looking for could not be found.
+          </p>
+          <a href="/" class="pill-btn pill-btn--solid">back to home</a>
+        </div>
+      </div>
+    </section>
+  </BaseLayout>
+</div>
+
+<script is:inline>
+  if (window.location.pathname.startsWith('/keystatic')) {
+    var ks = document.getElementById('keystatic-fallback');
+    var nf = document.getElementById('not-found-page');
+    if (ks && nf) {
+      nf.style.display = 'none';
+      ks.style.display = 'block';
+      document.title = 'Portfolio CMS — Anjila Khadka';
+    }
+  }
+</script>

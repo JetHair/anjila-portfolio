@@ -1,0 +1,125 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import { architect } from '@data/site';
+import { getAllProjects, getAllArtworks } from '@data/portfolio';
+import SectionHeader from '@components/SectionHeader.astro';
+import FramedCard from '@components/FramedCard.astro';
+import ArrowButton from '@components/ArrowButton.astro';
+
+const projects = await getAllProjects();
+const artworks = await getAllArtworks();
+---
+
+<BaseLayout
+  title={`About ${architect.fullName}`}
+  description={architect.heroSubtitle}
+>
+  <section class="page-hero">
+    <div class="padding-global">
+      <div class="container-large">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <span>About</span>
+        </nav>
+        <span class="eyebrow">{architect.heroTitle}</span>
+        <h1 class="heading-xl" style="margin-top: 0.4rem;">About {architect.fullName}</h1>
+      </div>
+    </div>
+  </section>
+
+  <div class="rail-canvas">
+    <section class="section-pad">
+      <div class="padding-global">
+        <div class="container-large rail-shell">
+          <SectionHeader
+            eyebrow={architect.heroSubtitle}
+            title="PORTFOLIO OVERVIEW"
+          />
+
+          <div class="reveal">
+            <FramedCard>
+              <div class="about-grid">
+                <div>
+                  <h2 class="heading-lg">{architect.fullName}</h2>
+                  <p class="body-lg" style="margin-top: 1rem;">
+                    {architect.heroSubtitle}
+                  </p>
+                  <p class="body-lg" style="margin-top: 0.75rem;">
+                    {architect.homeFallbackSubtitle}
+                  </p>
+                  <div class="about-actions">
+                    <ArrowButton href="/projects" label={`explore ${projects.length} projects`} />
+                    <ArrowButton href="/artworks" label={`view ${artworks.length} artworks`} />
+                  </div>
+                </div>
+
+                <div class="about-stats">
+                  <div class="stat-box">
+                    <strong>{projects.length}</strong>
+                    <span>Architectural Projects</span>
+                  </div>
+                  <div class="stat-box">
+                    <strong>{artworks.length}</strong>
+                    <span>Artworks</span>
+                  </div>
+                </div>
+              </div>
+            </FramedCard>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.85fr;
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: center;
+  }
+
+  .about-actions {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .stat-box {
+    border: 1.5px solid var(--accent);
+    border-radius: 16px;
+    background-color: var(--bg-canvas);
+    padding: 1.65rem 1.25rem;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .stat-box strong {
+    font-size: 2.5rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-box span {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+
+  @media (max-width: 860px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

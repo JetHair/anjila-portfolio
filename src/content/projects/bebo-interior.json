@@ -1,0 +1,27 @@
+{
+  "title": "Bebo interior",
+  "description": "Bugmati",
+  "year": 2026,
+  "tags": [],
+  "coverImage": "/images/portfolio/bebo-interior/project-QHhRRPFsdcw56RKv3GOy-cover.jpg",
+  "contentSections": [
+    {
+      "heading": "Plan",
+      "text": "The interior for Bebo shop is designed to incorporate space to display traditional foot ware , what makes this space different is the necessity to make the space presentable to contemporary user while taking traditional them as a design approach. The use of vibrant colors introduces character and visual interest without competing with the products, allowing them to remain the primary focus of the space.",
+      "layout": "text-right",
+      "image": "/images/portfolio/bebo-interior/project-QHhRRPFsdcw56RKv3GOy-sec0.jpg"
+    },
+    {
+      "heading": "Reception area",
+      "text": "Pine green and Textured muted raspberry is used for majority of selves.",
+      "layout": "text-left",
+      "image": "/images/portfolio/bebo-interior/project-QHhRRPFsdcw56RKv3GOy-sec1.jpg"
+    },
+    {
+      "heading": "View from reception",
+      "text": "To balance the vibrant colors , off whites are used .",
+      "layout": "text-right",
+      "image": "/images/portfolio/bebo-interior/project-QHhRRPFsdcw56RKv3GOy-sec2.jpg"
+    }
+  ]
+}
