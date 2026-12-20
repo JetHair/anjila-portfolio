@@ -1,5 +1,5 @@
 ---
-import { architect } from '@data/site';
+import { architect, withBase } from '@data/site';
 import SectionHeader from '@components/SectionHeader.astro';
 import ArrowButton from '@components/ArrowButton.astro';
 ---
@@ -20,12 +20,12 @@ import ArrowButton from '@components/ArrowButton.astro';
           {architect.homeFallbackSubtitle}
         </p>
         <div class="story-intro__cta">
-          <ArrowButton href="/about" label="about" />
+          <ArrowButton href={withBase('/about')} label="about" />
         </div>
       </div>
 
       <div class="discipline-diagram reveal" aria-label="Portfolio sections">
-        <a href="/projects" class="discipline-root">
+        <a href={withBase('/projects')} class="discipline-root">
           <span>PROJECTS</span>
         </a>
 
@@ -38,10 +38,10 @@ import ArrowButton from '@components/ArrowButton.astro';
         </svg>
 
         <div class="discipline-branches">
-          <a href="/artworks" class="discipline-pill">
+          <a href={withBase('/artworks')} class="discipline-pill">
             <span>ARTWORKS</span>
           </a>
-          <a href="/about" class="discipline-pill">
+          <a href={withBase('/about')} class="discipline-pill">
             <span>ABOUT ANJILA KHADKA</span>
           </a>
         </div>

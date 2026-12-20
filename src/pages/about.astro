@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { architect } from '@data/site';
+import { architect, withBase } from '@data/site';
 import { getAllProjects, getAllArtworks } from '@data/portfolio';
 import SectionHeader from '@components/SectionHeader.astro';
 import FramedCard from '@components/FramedCard.astro';
@@ -18,7 +18,7 @@ const artworks = await getAllArtworks();
     <div class="padding-global">
       <div class="container-large">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href={withBase('/')}>Home</a>
           <span>/</span>
           <span>About</span>
         </nav>
@@ -49,8 +49,8 @@ const artworks = await getAllArtworks();
                     {architect.homeFallbackSubtitle}
                   </p>
                   <div class="about-actions">
-                    <ArrowButton href="/projects" label={`explore ${projects.length} projects`} />
-                    <ArrowButton href="/artworks" label={`view ${artworks.length} artworks`} />
+                    <ArrowButton href={withBase('/projects')} label={`explore ${projects.length} projects`} />
+                    <ArrowButton href={withBase('/artworks')} label={`view ${artworks.length} artworks`} />
                   </div>
                 </div>
 

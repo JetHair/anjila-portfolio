@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { architect } from '@data/site';
+import { architect, withBase } from '@data/site';
 import {
   getAllProjects,
   getOtherProjects,
@@ -34,9 +34,9 @@ const others = await getOtherProjects(project.slug, 3);
     <div class="padding-global">
       <div class="container-large">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href={withBase('/')}>Home</a>
           <span>/</span>
-          <a href="/projects">Projects</a>
+          <a href={withBase('/projects')}>Projects</a>
           <span>/</span>
           <span>{project.title}</span>
         </nav>
@@ -123,7 +123,7 @@ const others = await getOtherProjects(project.slug, 3);
           <SectionHeader eyebrow="explore more works" title="OTHER PROJECTS" />
           <div class="related-grid reveal">
             {others.map((item) => (
-              <a href={`/projects/${item.slug}`} class="related-card">
+              <a href={withBase(`/projects/${item.slug}`)} class="related-card">
                 <div class="related-card__media">
                   <img src={item.coverImageUrl} alt={item.title} loading="lazy" />
                 </div>
@@ -135,7 +135,7 @@ const others = await getOtherProjects(project.slug, 3);
             ))}
           </div>
           <div style="margin-top: 2.25rem;">
-            <ArrowButton href="/projects" label="all projects" />
+            <ArrowButton href={withBase('/projects')} label="all projects" />
           </div>
         </div>
       </div>

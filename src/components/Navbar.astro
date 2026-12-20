@@ -1,5 +1,5 @@
 ---
-import { architect, topBarLinks, menuGroups } from '@data/site';
+import { architect, topBarLinks, menuGroups, withBase } from '@data/site';
 import ArrowButton from '@components/ArrowButton.astro';
 
 interface Props {
@@ -11,7 +11,7 @@ const { currentPath = '/' } = Astro.props;
 
 <header class="site-nav" id="site-navbar">
   <div class="site-nav__inner">
-    <a href="/" class="site-nav__brand" aria-label={`${architect.fullName} — Home`}>
+    <a href={withBase('/')} class="site-nav__brand" aria-label={`${architect.fullName} — Home`}>
       <svg class="site-nav__mark" viewBox="0 0 42 36" fill="none" aria-hidden="true">
         <path
           d="M3 14.5 21 4l18 10.5M9 14.5v16h24v-16M16 30.5V20h10v10.5M5 30.5h32M2 34h38"
@@ -29,17 +29,20 @@ const { currentPath = '/' } = Astro.props;
 
     <div class="site-nav__actions">
       <nav class="site-nav__quick" aria-label="Primary">
-        {topBarLinks.map((item) => (
-          <a
-            href={item.href}
-            class:list={[
-              'site-nav__link',
-              currentPath === item.href && 'is-active',
-            ]}
-          >
-            {item.label}
-          </a>
-        ))}
+        {topBarLinks.map((item) => {
+          const target = withBase(item.href);
+          return (
+            <a
+              href={target}
+              class:list={[
+                'site-nav__link',
+                currentPath === target && 'is-active',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })}
       </nav>
 
       <button
@@ -70,10 +73,10 @@ const { currentPath = '/' } = Astro.props;
       <div class="nav-overlay__left">
         {menuGroups.map((group) => (
           <div class="nav-group">
-            <a href={group.href} class="nav-group__title">{group.title}</a>
+            <a href={withBase(group.href)} class="nav-group__title">{group.title}</a>
             <div class="nav-group__links">
               {group.links.map((link) => (
-                <a href={link.href} class="nav-group__sublink">{link.label}</a>
+                <a href={withBase(link.href)} class="nav-group__sublink">{link.label}</a>
               ))}
             </div>
           </div>
@@ -88,7 +91,7 @@ const { currentPath = '/' } = Astro.props;
           <div class="nav-feature-card__meta">
             <span>{architect.heroTitle}</span>
           </div>
-          <ArrowButton href="/projects" label="view projects" />
+          <ArrowButton href={withBase('/projects')} label="view projects" />
         </div>
       </aside>
     </div>

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@data/site';
 import { getAllProjects } from '@data/portfolio';
 import SectionHeader from '@components/SectionHeader.astro';
 import ArrowButton from '@components/ArrowButton.astro';
@@ -41,7 +42,7 @@ const years = Array.from(new Set(projects.map((p) => p.year))).sort((a, b) => b 
       <div class="folder-grid reveal" id="home-projects-grid">
         {projects.map((proj) => (
           <a
-            href={`/projects/${proj.slug}`}
+            href={withBase(`/projects/${proj.slug}`)}
             class="folder-card"
             data-project-year={String(proj.year)}
           >
@@ -63,7 +64,7 @@ const years = Array.from(new Set(projects.map((p) => p.year))).sort((a, b) => b 
       </div>
 
       <div class="projects-footer">
-        <ArrowButton href="/projects" label="view all projects" />
+        <ArrowButton href={withBase('/projects')} label="view all projects" />
       </div>
     </div>
   </div>

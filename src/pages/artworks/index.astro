@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { architect } from '@data/site';
+import { architect, withBase } from '@data/site';
 import { getAllArtworks } from '@data/portfolio';
 import SectionHeader from '@components/SectionHeader.astro';
 
@@ -15,7 +15,7 @@ const artworks = await getAllArtworks();
     <div class="padding-global">
       <div class="container-large">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href={withBase('/')}>Home</a>
           <span>/</span>
           <span>Artworks</span>
         </nav>
@@ -36,7 +36,7 @@ const artworks = await getAllArtworks();
 
           <div class="artworks-grid reveal">
             {artworks.map((art) => (
-              <a href={`/artworks/${art.slug}`} class="artwork-card">
+              <a href={withBase(`/artworks/${art.slug}`)} class="artwork-card">
                 <div class="artwork-card__media">
                   <img src={art.imageUrl} alt={art.title} loading="lazy" />
                 </div>

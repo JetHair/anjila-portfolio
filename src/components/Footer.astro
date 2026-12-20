@@ -1,5 +1,5 @@
 ---
-import { architect } from '@data/site';
+import { architect, withBase } from '@data/site';
 ---
 
 <footer class="site-footer">
@@ -7,7 +7,7 @@ import { architect } from '@data/site';
     <div class="container-large">
       <div class="footer-top">
         <div class="footer-brand-col">
-          <a href="/" class="footer-logo-lockup" aria-label={architect.fullName}>
+          <a href={withBase('/')} class="footer-logo-lockup" aria-label={architect.fullName}>
             <svg class="footer-mark" viewBox="0 0 42 36" fill="none" aria-hidden="true">
               <path
                 d="M3 14.5 21 4l18 10.5M9 14.5v16h24v-16M16 30.5V20h10v10.5M5 30.5h32M2 34h38"
@@ -28,29 +28,29 @@ import { architect } from '@data/site';
 
         <div class="footer-columns">
           <div class="footer-col">
-            <a href="/" class="footer-col__heading">HOME</a>
-            <a href="/#highlights" class="footer-col__link">featured works</a>
-            <a href="/#story" class="footer-col__link">about</a>
+            <a href={withBase('/')} class="footer-col__heading">HOME</a>
+            <a href={withBase('/#highlights')} class="footer-col__link">featured works</a>
+            <a href={withBase('/#story')} class="footer-col__link">about</a>
           </div>
 
           <div class="footer-col">
-            <a href="/projects" class="footer-col__heading">PROJECTS</a>
-            <a href="/projects" class="footer-col__link">all projects</a>
-            <a href="/projects#year-2026" class="footer-col__link">2026</a>
-            <a href="/projects#year-2025" class="footer-col__link">2025</a>
-            <a href="/projects#year-2023" class="footer-col__link">2023</a>
+            <a href={withBase('/projects')} class="footer-col__heading">PROJECTS</a>
+            <a href={withBase('/projects')} class="footer-col__link">all projects</a>
+            <a href={withBase('/projects#year-2026')} class="footer-col__link">2026</a>
+            <a href={withBase('/projects#year-2025')} class="footer-col__link">2025</a>
+            <a href={withBase('/projects#year-2023')} class="footer-col__link">2023</a>
           </div>
 
           <div class="footer-col">
-            <a href="/artworks" class="footer-col__heading">ARTWORKS</a>
-            <a href="/artworks" class="footer-col__link">all artworks</a>
-            <a href="/artworks/guras" class="footer-col__link">Guras</a>
-            <a href="/artworks/may-5" class="footer-col__link">May 5</a>
+            <a href={withBase('/artworks')} class="footer-col__heading">ARTWORKS</a>
+            <a href={withBase('/artworks')} class="footer-col__link">all artworks</a>
+            <a href={withBase('/artworks/guras')} class="footer-col__link">Guras</a>
+            <a href={withBase('/artworks/may-5')} class="footer-col__link">May 5</a>
           </div>
 
           <div class="footer-col">
-            <a href="/about" class="footer-col__heading">ABOUT</a>
-            <a href="/about" class="footer-col__link">About Anjila Khadka</a>
+            <a href={withBase('/about')} class="footer-col__heading">ABOUT</a>
+            <a href={withBase('/about')} class="footer-col__link">About Anjila Khadka</a>
           </div>
         </div>
       </div>
@@ -61,7 +61,7 @@ import { architect } from '@data/site';
         <span>{architect.fullName}</span>
         <div class="footer-bottom__right">
           <span>{architect.heroTitle}</span>
-          <a href="/keystatic" class="footer-cms-link">Manage Portfolio (CMS)</a>
+          <a href={withBase('/admin/')} class="footer-cms-link">Manage Portfolio (CMS)</a>
         </div>
       </div>
     </div>

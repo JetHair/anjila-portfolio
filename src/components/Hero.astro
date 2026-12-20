@@ -1,5 +1,5 @@
 ---
-import { architect } from '@data/site';
+import { architect, withBase } from '@data/site';
 ---
 
 <section class="hero">
@@ -43,15 +43,15 @@ import { architect } from '@data/site';
       <p class="hero__subtitle">{architect.heroSubtitle}</p>
 
       <div class="hero__actions">
-        <a href="/projects" class="pill-btn pill-btn--solid">view projects</a>
-        <a href="/artworks" class="pill-btn">artworks</a>
+        <a href={withBase('/projects')} class="pill-btn pill-btn--solid">view projects</a>
+        <a href={withBase('/artworks')} class="pill-btn">artworks</a>
       </div>
     </div>
   </div>
 
   <div class="hero__skyline-wrap" id="hero-skyline">
     <img
-      src="/images/hero-skyline.png"
+      src={withBase('/images/hero-skyline.png')}
       alt="Architectural skyline line illustration"
       class="hero__skyline-img"
       width="2240"

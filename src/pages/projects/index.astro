@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { architect } from '@data/site';
+import { architect, withBase } from '@data/site';
 import { getAllProjects } from '@data/portfolio';
 import SectionHeader from '@components/SectionHeader.astro';
 
@@ -16,7 +16,7 @@ const years = Array.from(new Set(projects.map((p) => p.year))).sort((a, b) => b 
     <div class="padding-global">
       <div class="container-large">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href={withBase('/')}>Home</a>
           <span>/</span>
           <span>Projects</span>
         </nav>
@@ -52,7 +52,7 @@ const years = Array.from(new Set(projects.map((p) => p.year))).sort((a, b) => b 
 
               <div class="folder-grid reveal">
                 {yearProjects.map((proj) => (
-                  <a href={`/projects/${proj.slug}`} class="folder-card">
+                  <a href={withBase(`/projects/${proj.slug}`)} class="folder-card">
                     <div class="folder-card__tab" aria-hidden="true">
                       <span>{proj.year}</span>
                     </div>

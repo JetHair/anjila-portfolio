@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import { architect } from '@data/site';
+import { architect, withBase } from '@data/site';
 import { getAllArtworks, type Artwork } from '@data/portfolio';
 import FramedCard from '@components/FramedCard.astro';
 import ArrowButton from '@components/ArrowButton.astro';
@@ -28,9 +28,9 @@ const { artwork } = Astro.props;
     <div class="padding-global">
       <div class="container-large">
         <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
+          <a href={withBase('/')}>Home</a>
           <span>/</span>
-          <a href="/artworks">Artworks</a>
+          <a href={withBase('/artworks')}>Artworks</a>
           <span>/</span>
           <span>{artwork.title}</span>
         </nav>
@@ -58,7 +58,7 @@ const { artwork } = Astro.props;
                 <span class="eyebrow" style="margin-top: 0.25rem;">{artwork.year}</span>
                 <p class="body-lg" style="margin-top: 1.25rem;">{artwork.description}</p>
                 <div style="margin-top: 2rem;">
-                  <ArrowButton href="/artworks" label="back to artworks" />
+                  <ArrowButton href={withBase('/artworks')} label="back to artworks" />
                 </div>
               </div>
             </div>

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '@data/site';
 import { getAllProjects } from '@data/portfolio';
 import SectionHeader from '@components/SectionHeader.astro';
 import ArrowButton from '@components/ArrowButton.astro';
@@ -22,7 +23,7 @@ const slides = featuredSlugs
       title: p.title.toUpperCase(),
       excerpt: firstText ?? p.description,
       image: p.coverImageUrl,
-      href: `/projects/${p.slug}`,
+      href: withBase(`/projects/${p.slug}`),
     };
   });
 ---
